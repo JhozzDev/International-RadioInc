@@ -4,12 +4,9 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CultureBox from "./Culturebox";
-import { culturas } from "../../public/culturas"
-import type { Pais, Radio} from "@/types";
+import type { Pais, Radio } from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
-
 
 export default function RadioPlayer() {
   const [paises, setPaises] = useState<Pais[]>([]);
@@ -19,57 +16,44 @@ export default function RadioPlayer() {
   const [estado, setEstado] = useState("Listo");
   const [volume, setVolume] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [info, setInfo] = useState<any>(null);
+  const [info, setInfo] = useState<Pais | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [paisActivo, setPaisActivo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [imgError, setImgError] = useState(false);
 
-
   const audioRef = useRef<HTMLAudioElement>(null);
+  const volumeRef = useRef(volume);
 
   useEffect(() => {
     fetch("/paises.json")
-      .then((r) => {
-        console.log("status:", r.status);
-        return r.json();
-      })
-      .then((data) => {
-        console.log("paises cargados:", data.length);
-        setPaises(data);
-      })
-      .catch((err) => console.error("Error:", err));
+      .then((r) => r.json())
+      .then((data: Pais[]) => setPaises(data))
+      .catch((err) => console.error("Error cargando países:", err));
   }, []);
 
   const radioActual = radios[indice] ?? null;
-  const radioSiguiente = radios[indice + 1] ?? null;
+  const radioSiguiente =
+    radios.length > 0 ? radios[(indice + 1) % radios.length] : null;
 
-  const reproducir = useCallback(
-    (radio: Radio) => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      audio.src = radio.url;
-      audio.volume = volume;
-      audio.play().catch(() => setEstado("❌ Radio no disponible"));
-      setPlaying(true);
-      setImgError(false);
-      setEstado("Reproduciendo...");
-    },
-    [volume],
-  );
+  const reproducir = useCallback((radio: Radio) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.src = radio.url;
+    audio.volume = volumeRef.current;
+    audio.play().catch(() => setEstado("❌ Radio no disponible"));
+    setPlaying(true);
+    setImgError(false);
+    setEstado("Reproduciendo...");
+  }, []);
 
   useEffect(() => {
     if (radioActual) reproducir(radioActual);
-  }, [indice, radios]);
+  }, [indice, radios, radioActual, reproducir]);
 
   const seleccionarPais = async (pais: Pais) => {
     setPaisActivo(pais.nombre);
-
-    const culturaEncontrada = culturas.find(
-        (item) => item.nombre === pais.nombre
-    );
-
-    setInfo(culturaEncontrada);
+    setInfo(pais);
     setMenuOpen(false);
     setLoading(true);
     setEstado("Buscando radios...");
@@ -77,10 +61,15 @@ export default function RadioPlayer() {
     setRadios([]);
 
     try {
-      const res = await fetch(`${API_BASE}/radios?country=${pais.ingles}`);
-      const data: Radio[] = await res.json();
+      const res = await fetch(
+        `${API_BASE}/radios?country=${encodeURIComponent(pais.ingles)}`,
+      );
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data)) {
+        setEstado("❌ Error al cargar radios");
+        return;
+      }
       setRadios(data);
-      console.log(data);
       setIndice(0);
       if (data.length === 0) setEstado("❌ No se encontraron radios");
     } catch {
@@ -117,6 +106,7 @@ export default function RadioPlayer() {
   const handleVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = parseFloat(e.target.value);
     setVolume(v);
+    volumeRef.current = v;
     if (audioRef.current) audioRef.current.volume = v;
   };
 
@@ -143,7 +133,6 @@ export default function RadioPlayer() {
         </button>
         <button
           onClick={() => {
-            console.log("click países");
             setProfileOpen(true);
             setMenuOpen(false);
           }}
@@ -189,8 +178,6 @@ export default function RadioPlayer() {
         ))}
       </div>
 
-   
-
       <div
         className={`fixed top-0 right-0 h-full w-67.5 bg-[#0f0f1a] border-l border-purple-700/30 z-300 transition-transform duration-300 overflow-y-auto pb-6 ${
           profileOpen ? "translate-x-0" : "translate-x-full"
@@ -206,15 +193,12 @@ export default function RadioPlayer() {
           </button>
         </div>
         <div className="flex flex-col p-3 gap-1">
-          {["world", "/", "radio"].map((item) => (
-            <Link href={item}><div
-              key={item}
-              className="rounded-md flex items-center text-white p-4 cursor-pointer hover:bg-purple-700/20 transition-colors"
-            >
-              
-              {item}
-             
-            </div> </Link>
+          {["/world", "/", "/radio"].map((item) => (
+            <Link key={item} href={item} onClick={() => setProfileOpen(false)}>
+              <div className="rounded-md flex items-center text-white p-4 cursor-pointer hover:bg-purple-700/20 transition-colors">
+                {item}
+              </div>
+            </Link>
           ))}
         </div>
       </div>
@@ -229,9 +213,7 @@ export default function RadioPlayer() {
         />
       )}
 
-    
       <div className="bg-white/5 backdrop-blur-md border md:w-2/3 border-white/10 rounded-3xl p-8 text-center text-white w-full mx-4">
-    
         <div className="flex flex-col items-center mb-4">
           <div className="relative w-36 h-36 rounded-full overflow-hidden shadow-[0_0_40px_#7c3aed]">
             <Image
@@ -240,23 +222,20 @@ export default function RadioPlayer() {
               fill
               className={`object-cover ${playing ? "spinning" : "paused"}`}
               onError={() => setImgError(true)}
+              priority
               unoptimized
             />
           </div>
           <span className="block mt-2 text-xs blinking">🔴 EN VIVO</span>
         </div>
 
-
         <div className="mb-4">
           <h2 className="text-lg font-semibold truncate">
             {radioActual?.name ?? "Selecciona una radio"}
           </h2>
-          <p className="text-gray-400 text-sm">
-            {radioActual?.country ?? "--"}
-          </p>
+          <p className="text-gray-400 text-sm">{radioActual?.country ?? "--"}</p>
         </div>
 
-    
         <div className="flex items-center justify-center gap-6 mb-4">
           <button
             onClick={anterior}
@@ -311,48 +290,51 @@ export default function RadioPlayer() {
         onError={() => setEstado("❌ Radio no disponible")}
       />
       <div
-        className="flex bottom-0 fixed w-125 p-1.5 bg-purple-800 h-14 gap-2 justify-center m-3.5 rounded-2xl"
+        className="flex bottom-0 fixed w-125 p-1.5 h-14 gap-2 justify-center m-3.5 rounded-2xl"
         style={{
           background:
-            "linear-gradient(181deg, rgb(97 48 48) 0%, rgb(83 34 101) 0%, rgb(56 42 77) 57%);",
+            "linear-gradient(181deg, rgb(83 34 101) 0%, rgb(56 42 77) 57%)",
         }}
       >
         <img src={radioSiguiente?.icon ?? iconSrc} alt="" className="w-fit" />
-        <div className="flex flex-col  text-white">
-          <p className="text-xs  mt-1">{radioSiguiente?.name ?? "Unknown"}</p>
+        <div className="flex flex-col text-white">
+          <p className="text-xs mt-1">{radioSiguiente?.name ?? "Unknown"}</p>
           <p className="text-xs">{radioSiguiente?.language ?? "Unknown"}</p>
         </div>
       </div>
 
-<div className="mr-4 md:flex md:flex-col md:gap-6 hidden"  style={{
-    width: "-webkit-fill-available"}}>
-    
-    {info && <div className="text-white p-10 border-purple-400 rounded-2xl border-2   transition-all
-  duration-1000
-  ease-in-out
-  hover:bg-purple-500">
-<CultureBox info={info} />
-</div>}
- 
-      <div className="overflow-y-auto hidden md:block max-h-64"> 
-        <table className="w-full text-sm">
-          <tbody>
-            {radios.map((radio) => (
-              <tr
-                className={
-                  radioActual.url == radio.url
-                    ? "p-4 border-b text-white bg-purple-600 border-gray-600/10"
-                    : "border-b text-white border-gray-700/10 hover:bg-purple-600/5"
-                }
-              >
-                <td className={radioActual.url == radio.url ? "p-4" : "p-2"}>
-                  {radio.name}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div></div>
+      <div className="mr-4 md:flex md:flex-col md:gap-6 hidden flex-1 min-w-0">
+        {info && (
+          <div className="text-white p-10 border-purple-400 rounded-2xl border-2 transition-all duration-1000 ease-in-out hover:bg-purple-500">
+            <CultureBox info={info} />
+          </div>
+        )}
+
+        <div className="overflow-y-auto hidden md:block max-h-64">
+          <table className="w-full text-sm">
+            <tbody>
+              {radios.map((radio) => (
+                <tr
+                  key={radio.url}
+                  className={
+                    radioActual?.url === radio.url
+                      ? "p-4 border-b text-white bg-purple-600 border-gray-600/10"
+                      : "border-b text-white border-gray-700/10 hover:bg-purple-600/5"
+                  }
+                >
+                  <td
+                    className={
+                      radioActual?.url === radio.url ? "p-4" : "p-2"
+                    }
+                  >
+                    {radio.name}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

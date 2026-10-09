@@ -1,84 +1,101 @@
-from fastapi import FastAPI
+import os
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import requests
 
+RADIO_BROWSER_BASE = "https://de1.api.radio-browser.info/json"
+HEADERS = {"User-Agent": "RadioIn1.0"}
+TIMEOUT = 30
+
 app = FastAPI()
+
+origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "http://localhost:3000,https://radiolanguage.onrender.com",
+    ).split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-    "https://radiolanguage.onrender.com"
-    ],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
+def _fetch_stations(path: str, params: dict | None = None):
+    response = requests.get(
+        f"{RADIO_BROWSER_BASE}{path}",
+        headers=HEADERS,
+        params=params or {},
+        timeout=TIMEOUT,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
 @app.get("/ping")
 def ping():
-    return {"Status": "OK"}
+    return {"status": "OK"}
+
 
 @app.get("/radios")
-def GET(country: str):
-    url = f"https://de1.api.radio-browser.info/json/stations/bycountry/{country}"
-    header = {"User-Agent": "RadioIn1.0"}
-    response = requests.get(url, headers=header)
-    radios = response.json()
+def get_radios(country: str):
+    try:
+        radios = _fetch_stations(f"/stations/bycountry/{country}")
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Radio-browser error: {exc}")
+
     return [
         {
-            "name": i["name"],
-            "country": i["country"],
-            "language": i["language"],
-            "url": i["url_resolved"],
-            "icon": i["favicon"],
-            "geo_lat": i["geo_lat"],
-            "geo_long": i["geo_long"]
+            "id": i.get("stationuuid"),
+            "name": i.get("name"),
+            "country": i.get("country"),
+            "language": i.get("language"),
+            "url": i.get("url_resolved"),
+            "icon": i.get("favicon"),
+            "geo_lat": i.get("geo_lat"),
+            "geo_long": i.get("geo_long"),
         }
         for i in radios
-        if i["url_resolved"]
+        if i.get("url_resolved")
     ]
 
+
 @app.get("/all")
-def GET():
+def get_all():
     try:
-        url = "https://de1.api.radio-browser.info/json/stations"
-        headers = {"User-Agent": "RadioIn1.0"}
-        params = {
-            "limit": 1000,
-            "hidebroken": "true",
-            "has_geo_info": "true"
+        radios = _fetch_stations(
+            "/stations",
+            {"limit": 1000, "hidebroken": "true", "has_geo_info": "true"},
+        )
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"Radio-browser error: {exc}")
+
+    return [
+        {
+            "id": i.get("stationuuid"),
+            "name": i.get("name"),
+            "country": i.get("country"),
+            "language": i.get("language"),
+            "url": i.get("url_resolved"),
+            "icon": i.get("favicon"),
+            "geo_lat": i.get("geo_lat"),
+            "geo_long": i.get("geo_long"),
         }
-        response = requests.get(url, headers=headers, params=params, timeout=30)
-        
-        print("Status:", response.status_code)
-        print("Respuesta cruda:", response.text[:300])  # ver qué devuelve
-        
-        if response.status_code != 200 or not response.text.strip():
-            return {"error": f"Radio-browser falló: status={response.status_code}"}
-        
-        radios = response.json()
-        return [
-            {
-                "id": i["stationuuid"],  
-                "name": i["name"],
-                "country": i["country"],
-                "language": i["language"],
-                "url": i["url_resolved"],
-                "icon": i["favicon"],
-                "geo_lat": i["geo_lat"],
-                "geo_long": i["geo_long"]
-            }
-            for i in radios
-            if i["url_resolved"] and i["geo_lat"] and i["geo_long"]  
-        ]
-    except Exception as e:
-        print("ERROR:", str(e))
-        return {"error": str(e)}
-    
+        for i in radios
+        if i.get("url_resolved") and i.get("geo_lat") and i.get("geo_long")
+    ]
+
+
 @app.get("/test")
-def TEST(country: str = "Colombia"):
-    url = f"https://de1.api.radio-browser.info/json/stations/bycountry/{country}"
-    header = {"User-Agent": "RadioIn1.0"}
-    response = requests.get(url, headers=header)
-    return response.json()
+def test(country: str = "Colombia"):
+    try:
+        return _fetch_stations(f"/stations/bycountry/{country}")
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=str(exc))

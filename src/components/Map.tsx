@@ -1,39 +1,25 @@
-"use client"
+"use client";
 
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet"
-import L from "leaflet"
-import "leaflet/dist/leaflet.css"
-
-type Station = {
-  id: string
-  name: string
-  icon: string
-  country: string
-  url: string
-  geo_lat: number | null
-  geo_long: number | null
-}
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import type { Radio } from "@/types";
 
 // Fix icon issue in NextJS
-delete (L.Icon.Default.prototype as any)._getIconUrl
+delete (L.Icon.Default.prototype as any)._getIconUrl;
 
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  iconUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  shadowUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-})
+  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+});
 
-export default function RadioMap({
- stations = [], 
-}: {
-  stations: Station[]
-}) {
-  const validStations = stations.filter(
-    (station) => station.geo_lat && station.geo_long
-  )
+export default function RadioMap({ stations = [] }: { stations: Radio[] }) {
+  const validStations = stations
+    .filter((s) => s.geo_lat != null && s.geo_long != null)
+    .map((s) => ({ ...s, lat: Number(s.geo_lat), lng: Number(s.geo_long) }))
+    .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
 
   return (
     <MapContainer
@@ -42,26 +28,21 @@ export default function RadioMap({
       className="h-dvh w-full rounded-xl z-20"
     >
       <TileLayer
-        attribution='&copy; OpenStreetMap contributors'
+        attribution="&copy; OpenStreetMap contributors"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
 
       {validStations.map((station) => (
-        <Marker
-          key={station.id}
-          position={[station.geo_lat!, station.geo_long!]}
-        >
+        <Marker key={station.id} position={[station.lat, station.lng]}>
           <Popup>
             <div className="flex flex-col gap-2">
               <img
-                src={station.icon}
+                src={station.icon || "/Off.webp"}
                 alt={station.name}
                 className="w-16 h-16 object-cover rounded"
               />
 
-              <h2 className="font-bold">
-                {station.name}
-              </h2>
+              <h2 className="font-bold">{station.name}</h2>
 
               <p>{station.country}</p>
 
@@ -71,5 +52,5 @@ export default function RadioMap({
         </Marker>
       ))}
     </MapContainer>
-  )
+  );
 }
