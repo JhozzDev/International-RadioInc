@@ -25,7 +25,7 @@ export default function RadioMap({ stations = [] }: { stations: Radio[] }) {
     <MapContainer
       center={[20, 0]}
       zoom={2}
-      className="h-dvh w-full rounded-xl z-20"
+      className="h-full w-full"
     >
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
@@ -35,18 +35,17 @@ export default function RadioMap({ stations = [] }: { stations: Radio[] }) {
       {validStations.map((station) => (
         <Marker key={station.id} position={[station.lat, station.lng]}>
           <Popup>
-            <div className="flex flex-col gap-2">
-              <img
-                src={station.icon || "/Off.webp"}
-                alt={station.name}
-                className="w-16 h-16 object-cover rounded"
-              />
-
-              <h2 className="font-bold">{station.name}</h2>
-
-              <p>{station.country}</p>
-
-              <audio controls src={station.url} />
+            <div className="min-w-48 text-[13px] leading-5 text-[#182226]">
+              <p className="text-[11px] tracking-[0.08em] text-[#5c6769] uppercase">
+                {station.country}
+              </p>
+              <p className="mt-1 text-base font-semibold leading-tight">
+                {station.name}
+              </p>
+              {station.language && (
+                <p className="mt-1 text-[#5c6769]">{station.language}</p>
+              )}
+              <audio controls preload="none" src={station.url} className="mt-3 w-full" />
             </div>
           </Popup>
         </Marker>

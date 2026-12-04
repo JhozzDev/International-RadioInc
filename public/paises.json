@@ -1,256 +1,366 @@
-
 [
   {
     "nombre": "Colombia",
     "codigo": "CO",
     "ingles": "Colombia",
     "idioma": "Spanish",
-    "saludo": "Hola",
-    "frase": "¿Cómo estás?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "¿Cómo estás?", "traduccion": "How are you?" },
+      { "texto": "¿Quiubo?", "traduccion": "What's up?" },
+      { "texto": "Bacano", "traduccion": "Cool / great" },
+      { "texto": "Gracias, parcero", "traduccion": "Thanks, buddy" },
+      { "texto": "Nos vemos", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Mexico",
     "codigo": "MX",
     "ingles": "Mexico",
     "idioma": "Spanish",
-    "saludo": "Hola",
-    "frase": "¿Qué tal?",
-    "traduccion": "How's it going?"
+    "frases": [
+      { "texto": "¿Qué tal?", "traduccion": "How's it going?" },
+      { "texto": "Órale", "traduccion": "Wow / go on" },
+      { "texto": "Buen provecho", "traduccion": "Enjoy your meal" },
+      { "texto": "¿Mande?", "traduccion": "Pardon?" },
+      { "texto": "Chido", "traduccion": "Cool" }
+    ]
   },
   {
     "nombre": "Argentina",
     "codigo": "AR",
     "ingles": "Argentina",
     "idioma": "Spanish",
-    "saludo": "Che, hola",
-    "frase": "¿Cómo andás?",
-    "traduccion": "How are you doing?"
+    "frases": [
+      { "texto": "¿Cómo andás?", "traduccion": "How are you doing?" },
+      { "texto": "Che, ¿qué hacés?", "traduccion": "Hey, what are you up to?" },
+      { "texto": "Qué lindo", "traduccion": "How nice" },
+      { "texto": "Tranquilo", "traduccion": "Relax / it's fine" },
+      { "texto": "Nos vemos", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Brasil",
     "codigo": "BR",
     "ingles": "Brazil",
     "idioma": "Portuguese",
-    "saludo": "Olá",
-    "frase": "Tudo bem?",
-    "traduccion": "Everything good?"
+    "frases": [
+      { "texto": "Tudo bem?", "traduccion": "Everything good?" },
+      { "texto": "Obrigado", "traduccion": "Thank you" },
+      { "texto": "Legal", "traduccion": "Cool" },
+      { "texto": "Bom dia", "traduccion": "Good morning" },
+      { "texto": "Até logo", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "Chile",
     "codigo": "CL",
     "ingles": "Chile",
     "idioma": "Spanish",
-    "saludo": "Hola",
-    "frase": "¿Cómo vai?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "¿Cómo estai?", "traduccion": "How are you?" },
+      { "texto": "Bacán", "traduccion": "Awesome" },
+      { "texto": "¿Cachai?", "traduccion": "You know?" },
+      { "texto": "Gracias", "traduccion": "Thank you" },
+      { "texto": "Nos vemos", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Peru",
     "codigo": "PE",
     "ingles": "Peru",
     "idioma": "Spanish",
-    "saludo": "Hola",
-    "frase": "Mucho gusto",
-    "traduccion": "Nice to meet you"
+    "frases": [
+      { "texto": "Mucho gusto", "traduccion": "Nice to meet you" },
+      { "texto": "¿Qué tal?", "traduccion": "How's it going?" },
+      { "texto": "Chévere", "traduccion": "Cool" },
+      { "texto": "Causa", "traduccion": "Buddy / friend" },
+      { "texto": "Gracias", "traduccion": "Thank you" }
+    ]
   },
   {
     "nombre": "Estados Unidos",
     "codigo": "US",
     "ingles": "United States",
     "idioma": "English",
-    "saludo": "Hello",
-    "frase": "How are you?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "What's up?", "traduccion": "Casual hello" },
+      { "texto": "Hang out", "traduccion": "Spend time together" },
+      { "texto": "No worries", "traduccion": "It's fine" },
+      { "texto": "Have a good one", "traduccion": "Have a nice day" },
+      { "texto": "See you later", "traduccion": "Goodbye for now" }
+    ]
   },
   {
     "nombre": "Canada",
     "codigo": "CA",
     "ingles": "Canada",
     "idioma": "English / French",
-    "saludo": "Hello / Bonjour",
-    "frase": "Nice to meet you",
-    "traduccion": "Nice to meet you"
+    "frases": [
+      { "texto": "Nice to meet you", "traduccion": "A friendly introduction" },
+      { "texto": "Eh?", "traduccion": "Right? / don't you think?" },
+      { "texto": "Bonjour", "traduccion": "Hello (French)" },
+      { "texto": "Merci", "traduccion": "Thank you (French)" },
+      { "texto": "Tuque", "traduccion": "A warm winter hat" }
+    ]
   },
   {
     "nombre": "España",
     "codigo": "ES",
     "ingles": "Spain",
     "idioma": "Spanish",
-    "saludo": "Hola",
-    "frase": "¿Qué tal?",
-    "traduccion": "How's it going?"
+    "frases": [
+      { "texto": "¿Qué tal?", "traduccion": "How's it going?" },
+      { "texto": "Vale", "traduccion": "Okay" },
+      { "texto": "Guay", "traduccion": "Cool" },
+      { "texto": "Buenas", "traduccion": "Hi (casual)" },
+      { "texto": "Hasta luego", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "Francia",
     "codigo": "FR",
     "ingles": "France",
     "idioma": "French",
-    "saludo": "Bonjour",
-    "frase": "Comment ça va?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Comment ça va?", "traduccion": "How are you?" },
+      { "texto": "Merci", "traduccion": "Thank you" },
+      { "texto": "Bien sûr", "traduccion": "Of course" },
+      { "texto": "Bon courage", "traduccion": "Good luck / hang in there" },
+      { "texto": "À bientôt", "traduccion": "See you soon" }
+    ]
   },
   {
     "nombre": "Alemania",
     "codigo": "DE",
     "ingles": "Germany",
     "idioma": "German",
-    "saludo": "Hallo",
-    "frase": "Wie geht's?",
-    "traduccion": "How's it going?"
+    "frases": [
+      { "texto": "Wie geht's?", "traduccion": "How's it going?" },
+      { "texto": "Danke", "traduccion": "Thank you" },
+      { "texto": "Bitte", "traduccion": "Please / you're welcome" },
+      { "texto": "Alles klar", "traduccion": "All good" },
+      { "texto": "Tschüss", "traduccion": "Bye" }
+    ]
   },
   {
     "nombre": "Italia",
     "codigo": "IT",
     "ingles": "Italy",
     "idioma": "Italian",
-    "saludo": "Ciao",
-    "frase": "Come stai?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Come stai?", "traduccion": "How are you?" },
+      { "texto": "Prego", "traduccion": "You're welcome" },
+      { "texto": "Magari", "traduccion": "I wish / maybe" },
+      { "texto": "Che bello!", "traduccion": "How nice!" },
+      { "texto": "Ci vediamo", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Portugal",
     "codigo": "PT",
     "ingles": "Portugal",
     "idioma": "Portuguese",
-    "saludo": "Olá",
-    "frase": "Como estás?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Como estás?", "traduccion": "How are you?" },
+      { "texto": "Obrigado", "traduccion": "Thank you" },
+      { "texto": "Fixe", "traduccion": "Cool" },
+      { "texto": "Bom dia", "traduccion": "Good morning" },
+      { "texto": "Até logo", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "Reino Unido",
     "codigo": "GB",
     "ingles": "United Kingdom",
     "idioma": "English",
-    "saludo": "Hello",
-    "frase": "Nice to meet you",
-    "traduccion": "Nice to meet you"
+    "frases": [
+      { "texto": "Nice to meet you", "traduccion": "A polite introduction" },
+      { "texto": "Cheers", "traduccion": "Thanks / bye" },
+      { "texto": "Fancy a cuppa?", "traduccion": "Would you like a cup of tea?" },
+      { "texto": "Brilliant", "traduccion": "Excellent" },
+      { "texto": "Lovely", "traduccion": "Very nice" }
+    ]
   },
   {
     "nombre": "Japon",
     "codigo": "JP",
     "ingles": "Japan",
     "idioma": "Japanese",
-    "saludo": "Konnichiwa",
-    "frase": "Ogenki desu ka?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Konnichiwa", "traduccion": "Hello" },
+      { "texto": "Arigatou", "traduccion": "Thank you" },
+      { "texto": "Sumimasen", "traduccion": "Excuse me / sorry" },
+      { "texto": "Oishii", "traduccion": "Delicious" },
+      { "texto": "Mata ne", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "China",
     "codigo": "CN",
     "ingles": "China",
     "idioma": "Chinese",
-    "saludo": "Nǐ hǎo",
-    "frase": "Nǐ hǎo ma?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Nǐ hǎo", "traduccion": "Hello" },
+      { "texto": "Xièxie", "traduccion": "Thank you" },
+      { "texto": "Duìbuqǐ", "traduccion": "Sorry" },
+      { "texto": "Hǎo chī", "traduccion": "Delicious" },
+      { "texto": "Zàijiàn", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "India",
     "codigo": "IN",
     "ingles": "India",
     "idioma": "Hindi",
-    "saludo": "Namaste",
-    "frase": "Aap kaise hain?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Namaste", "traduccion": "Hello" },
+      { "texto": "Dhanyavaad", "traduccion": "Thank you" },
+      { "texto": "Aap kaise hain?", "traduccion": "How are you?" },
+      { "texto": "Bahut accha", "traduccion": "Very good" },
+      { "texto": "Phir milenge", "traduccion": "See you again" }
+    ]
   },
   {
     "nombre": "Corea del Sur",
     "codigo": "KR",
     "ingles": "South Korea",
     "idioma": "Korean",
-    "saludo": "Annyeonghaseyo",
-    "frase": "Jal jinaeseyo?",
-    "traduccion": "Are you doing well?"
+    "frases": [
+      { "texto": "Annyeonghaseyo", "traduccion": "Hello" },
+      { "texto": "Gamsahamnida", "traduccion": "Thank you" },
+      { "texto": "Jal jinaeseyo?", "traduccion": "Are you doing well?" },
+      { "texto": "Mashisseoyo", "traduccion": "It's delicious" },
+      { "texto": "Annyeong", "traduccion": "Bye (casual)" }
+    ]
   },
   {
     "nombre": "Rusia",
     "codigo": "RU",
     "ingles": "Russia",
     "idioma": "Russian",
-    "saludo": "Privet",
-    "frase": "Kak dela?",
-    "traduccion": "How are things?"
+    "frases": [
+      { "texto": "Privet", "traduccion": "Hi" },
+      { "texto": "Spasibo", "traduccion": "Thank you" },
+      { "texto": "Kak dela?", "traduccion": "How are things?" },
+      { "texto": "Ochen khorosho", "traduccion": "Very good" },
+      { "texto": "Do svidaniya", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "Turquia",
     "codigo": "TR",
     "ingles": "Turkey",
     "idioma": "Turkish",
-    "saludo": "Merhaba",
-    "frase": "Nasılsın?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Merhaba", "traduccion": "Hello" },
+      { "texto": "Teşekkürler", "traduccion": "Thank you" },
+      { "texto": "Nasılsın?", "traduccion": "How are you?" },
+      { "texto": "Çok güzel", "traduccion": "Very beautiful" },
+      { "texto": "Görüşürüz", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Arabia Saudita",
     "codigo": "SA",
     "ingles": "Saudi Arabia",
     "idioma": "Arabic",
-    "saludo": "As-salamu alaykum",
-    "frase": "Kayfa haluk?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "As-salamu alaykum", "traduccion": "Peace be upon you" },
+      { "texto": "Shukran", "traduccion": "Thank you" },
+      { "texto": "Kayfa haluk?", "traduccion": "How are you?" },
+      { "texto": "Yalla", "traduccion": "Let's go" },
+      { "texto": "Ma'a as-salama", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "Israel",
     "codigo": "IL",
     "ingles": "Israel",
     "idioma": "Hebrew",
-    "saludo": "Shalom",
-    "frase": "Ma shlomcha?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Shalom", "traduccion": "Hello / peace" },
+      { "texto": "Toda", "traduccion": "Thank you" },
+      { "texto": "Ma shlomcha?", "traduccion": "How are you?" },
+      { "texto": "Sababa", "traduccion": "Cool / no problem" },
+      { "texto": "Lehitraot", "traduccion": "See you" }
+    ]
   },
   {
     "nombre": "Tailandia",
     "codigo": "TH",
     "ingles": "Thailand",
     "idioma": "Thai",
-    "saludo": "Sawasdee",
-    "frase": "Sabai dee mai?",
-    "traduccion": "Are you well?"
+    "frases": [
+      { "texto": "Sawasdee", "traduccion": "Hello" },
+      { "texto": "Khop khun", "traduccion": "Thank you" },
+      { "texto": "Sabai dee mai?", "traduccion": "Are you well?" },
+      { "texto": "Aroi", "traduccion": "Delicious" },
+      { "texto": "La kon", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "Vietnam",
     "codigo": "VN",
     "ingles": "Vietnam",
     "idioma": "Vietnamese",
-    "saludo": "Xin chào",
-    "frase": "Bạn khỏe không?",
-    "traduccion": "Are you well?"
+    "frases": [
+      { "texto": "Xin chào", "traduccion": "Hello" },
+      { "texto": "Cảm ơn", "traduccion": "Thank you" },
+      { "texto": "Bạn khỏe không?", "traduccion": "Are you well?" },
+      { "texto": "Ngon quá", "traduccion": "So delicious" },
+      { "texto": "Tạm biệt", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "Indonesia",
     "codigo": "ID",
     "ingles": "Indonesia",
     "idioma": "Indonesian",
-    "saludo": "Halo",
-    "frase": "Apa kabar?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Halo", "traduccion": "Hello" },
+      { "texto": "Terima kasih", "traduccion": "Thank you" },
+      { "texto": "Apa kabar?", "traduccion": "How are you?" },
+      { "texto": "Enak", "traduccion": "Delicious" },
+      { "texto": "Sampai jumpa", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "Grecia",
     "codigo": "GR",
     "ingles": "Greece",
     "idioma": "Greek",
-    "saludo": "Yassou",
-    "frase": "Ti kaneis?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Yassou", "traduccion": "Hello" },
+      { "texto": "Efcharistó", "traduccion": "Thank you" },
+      { "texto": "Ti kaneis?", "traduccion": "How are you?" },
+      { "texto": "Polý kalá", "traduccion": "Very good" },
+      { "texto": "Antío", "traduccion": "Goodbye" }
+    ]
   },
   {
     "nombre": "Haiti",
     "codigo": "HT",
     "ingles": "Haiti",
     "idioma": "Haitian Creole",
-    "saludo": "Bonjou",
-    "frase": "Kijan ou ye?",
-    "traduccion": "How are you?"
+    "frases": [
+      { "texto": "Bonjou", "traduccion": "Good morning" },
+      { "texto": "Mèsi", "traduccion": "Thank you" },
+      { "texto": "Kijan ou ye?", "traduccion": "How are you?" },
+      { "texto": "Sa bon", "traduccion": "That's good" },
+      { "texto": "N a wè", "traduccion": "See you later" }
+    ]
   },
   {
     "nombre": "Jamaica",
     "codigo": "JM",
     "ingles": "Jamaica",
     "idioma": "English / Patois",
-    "saludo": "Wah gwaan",
-    "frase": "Everything irie?",
-    "traduccion": "Everything okay?"
+    "frases": [
+      { "texto": "Wah gwaan", "traduccion": "What's going on?" },
+      { "texto": "Irie", "traduccion": "Everything is good" },
+      { "texto": "Big up", "traduccion": "Respect / praise" },
+      { "texto": "Yard", "traduccion": "Home / Jamaica" },
+      { "texto": "Likkle more", "traduccion": "See you soon" }
+    ]
   }
 ]
-

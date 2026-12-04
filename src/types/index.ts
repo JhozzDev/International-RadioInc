@@ -1,11 +1,14 @@
+export interface Frase {
+  texto: string;
+  traduccion: string;
+}
+
 export interface Pais {
   nombre: string;
   codigo: string;
   ingles: string;
   idioma: string;
-  saludo: string;
-  frase: string;
-  traduccion: string;
+  frases: Frase[];
 }
 
 export interface Radio {

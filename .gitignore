@@ -43,3 +43,7 @@ next-env.d.ts
 # python
 __pycache__/
 *.pyc
+
+# agent tooling
+.agents/
+skills-lock.json
